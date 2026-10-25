@@ -67,3 +67,11 @@ Sister project zuckerhaltig.de dropped sitewide on 2026-07-27 (likely a spam upd
 
 - Do not rebuild while `next start` runs against the same `.next`; see the `verify` skill.
 - Production URLs use `www.`. Search Console data mixes apex and www URLs.
+
+## Working style
+
+- If my request is ambiguous, ask one question before editing instead of guessing.
+- Don't expand scope or refactor/rename/clean up working code unless asked; propose it as a separate step instead.
+- Prefer the simplest solution that works (YAGNI). No backward-compat shims in code (adapters, optional params kept for old callers) unless I ask; update all call sites instead.
+- Name things plainly; no invented terms or phase/section IDs.
+- At the end, state in one line what you didn't test.
