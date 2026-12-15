@@ -72,7 +72,7 @@ export default async function BrandPage({ params }: PageProps) {
 
       <section className={ui.section} aria-labelledby="alle">
         <div className={ui.sectionHead}><h2 id="alle">Alle Produkte von {brand.name}</h2></div>
-        <ProductTable rows={items.map((item) => tableRow(item, "brand"))} caption={`Produkte von ${brand.name}, sortierbar`} />
+        <ProductTable key={brand.id} rows={items.map((item) => tableRow(item, "brand"))} caption={`Produkte von ${brand.name}, sortierbar`} />
         <nav className={ui.chips} aria-label="Kategorien">
           {categoryIds.map((id) => <Link key={id} href={`/de/kategorien/${id}`}>{categoryById[id]?.name}</Link>)}
           <Link href="/de/marken">Alle Marken</Link>

@@ -1,7 +1,7 @@
 import type { ProductTableRow } from "@/components/ui/product-table";
 import { brandById } from "@/lib/data/brands";
 import { categoryById } from "@/lib/data/categories";
-import { products, proteinPer100, proteinPer100Kcal, sizeLabel, type Product } from "@/lib/data/products";
+import { products, proteinPer100, proteinPer100Kcal, sizeLabel, varietyNotice, type Product } from "@/lib/data/products";
 import { isProductPage, productPageHref } from "@/lib/page-routing";
 import { heroAmount } from "@/lib/product-hero";
 
@@ -23,6 +23,7 @@ export function tableRow(product: Product, secondary: "brand" | "category"): Pro
     name: secondary === "category" ? `${brandById[product.brandId]?.name ?? ""} ${product.name}`.trim() : product.name,
     secondary: secondary === "brand" ? `${categoryById[product.categoryId]?.name ?? ""} · ${sizeLabel(product)}` : sizeLabel(product),
     unit: product.unit,
+    notice: varietyNotice(product),
     per100: proteinPer100(product),
     portion: hero.basis === "per100" ? null : hero.grams,
     portionLabel: hero.basis === "per100" ? null : hero.label.replace(/^pro /, ""),

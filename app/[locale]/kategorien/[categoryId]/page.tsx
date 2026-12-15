@@ -6,6 +6,7 @@ import ui from "@/components/ui/ui.module.css";
 import { brandById } from "@/lib/data/brands";
 import { categories, categoryById } from "@/lib/data/categories";
 import { proteinPer100, proteinPer100Kcal } from "@/lib/data/products";
+import { productPageHref } from "@/lib/page-routing";
 import { skyrStats } from "@/lib/content/skyr";
 import { categoryProducts, groupStats, tableRow } from "@/lib/listing";
 import { fitTitle, pageMetadata } from "@/lib/seo";
@@ -50,7 +51,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 function metaDescription(categoryId: string, name: string, stats: NonNullable<ReturnType<typeof groupStats>>) {
-  const base = `${stats.count} ${name}-Produkte nach Protein pro 100 g, pro Portion und pro 100 kcal. Durchschnitt ${format(stats.average)} g`;
+  if (stats.units.size > 1) return `${name} im Vergleich. ${stats.count} Produkte nach Protein pro 100 kcal. Zucker und Protein getrennt pro 100 g oder 100 ml, mit Quellen und Prüfdatum.`;
+  const base = `${stats.count} Produkte im Vergleich. ${name} mit durchschnittlich ${format(stats.average)} g Protein pro 100 ${stats.max.unit}`;
   const otherId = strongerAlternative[categoryId];
   const other = otherId ? groupStats(categoryProducts(otherId)) : null;
   if (other && categoryById[otherId] && proteinPer100(other.max) > proteinPer100(stats.max)) return `${base}. ${categoryById[otherId].name} bis ${format(proteinPer100(other.max))} g, mit Quelle und Prüfdatum.`;
@@ -64,7 +66,13 @@ export default async function CategoryPage({ params }: PageProps) {
   const stats = groupStats(items);
   if (!category || !stats) notFound();
 
-  const unit = stats.units.size === 1 ? [...stats.units][0] : "g bzw. ml";
+  const groups = Array.from(stats.units, (unit) => {
+    const group = items.filter((product) => product.unit === unit);
+    const sugar = group.map((product) => product.nutritionPer100.sugar);
+    return { unit, stats: groupStats(group)!, low: Math.min(...sugar), high: Math.max(...sugar) };
+  });
+  const dates = items.map((item) => item.lastCheckedAt).sort();
+  const date = (iso: string) => iso.split("-").reverse().join(".");
   const brandIds = Array.from(new Set(items.map((item) => item.brandId))).sort((a, b) => (brandById[a]?.name ?? "").localeCompare(brandById[b]?.name ?? "", "de"));
   const skyr = category.id === "skyr-quark" ? skyrStats(items) : null;
   const otherId = strongerAlternative[category.id];
@@ -85,8 +93,7 @@ export default async function CategoryPage({ params }: PageProps) {
       <header className={ui.pageHead}>
         <h1>{headingFor(category.id, category.name)}</h1>
         <p className={ui.lead}>
-          {stats.count} Produkte von {brandIds.length} {brandIds.length === 1 ? "Marke" : "Marken"}. Im Schnitt {format(stats.average)} g Protein pro 100 {unit}; am meisten hat {fullName(stats.max.id)} mit {format(proteinPer100(stats.max))} g.
-          {stats.densityMax.id !== stats.max.id ? ` Pro 100 kcal liegt ${fullName(stats.densityMax.id)} vorn (${format(proteinPer100Kcal(stats.densityMax) ?? 0)} g).` : ""}
+          {stats.count} Produkte von {brandIds.length} {brandIds.length === 1 ? "Marke" : "Marken"}. Pro 100 kcal liefert <Link className="underline" href={productPageHref(stats.densityMax)}>{fullName(stats.densityMax.id)}</Link> mit {format(proteinPer100Kcal(stats.densityMax)!)} g am meisten Protein.
         </p>
         {other && categoryById[otherId] && proteinPer100(other.max) > proteinPer100(stats.max) && (
           <p className={ui.lead}>
@@ -99,17 +106,24 @@ export default async function CategoryPage({ params }: PageProps) {
             {skyr.flavoured ? ` Mit Frucht oder Vanille sind es ${format(skyr.flavoured.min)} bis ${format(skyr.flavoured.max)} g pro 100 g.` : ""}
           </p>
         )}
-        <dl className={ui.statGrid}>
-          <div className={ui.statCard}><dt>Produkte</dt><dd>{stats.count}</dd></div>
-          <div className={ui.statCard}><dt>Ø Protein</dt><dd>{format(stats.average)} g<small>pro 100 {unit}</small></dd></div>
-          <div className={ui.statCard}><dt>Spanne</dt><dd>{format(proteinPer100(stats.min))}–{format(proteinPer100(stats.max))} g</dd></div>
-          <div className={ui.statCard}><dt>Ø pro 100 kcal</dt><dd>{format(stats.densityAverage)} g</dd></div>
-        </dl>
+        {groups.map(({ unit, stats: group, low, high }) => (
+          <section key={unit} className="mt-6">
+            <h2 className="text-xl font-semibold">Nährwerte pro 100 {unit}</h2>
+            <p className="mt-2 text-slate">Den höchsten Proteinwert in dieser Gruppe erreicht <Link className="underline" href={productPageHref(group.max)}>{fullName(group.max.id)}</Link> mit {format(proteinPer100(group.max))} g.</p>
+            <dl className={ui.statGrid}>
+              <div className={ui.statCard}><dt>Produkte</dt><dd>{group.count}</dd></div>
+              <div className={ui.statCard}><dt>Ø Protein</dt><dd>{format(group.average)} g</dd></div>
+              <div className={ui.statCard}><dt>Protein</dt><dd>{format(proteinPer100(group.min))}–{format(proteinPer100(group.max))} g</dd></div>
+              <div className={ui.statCard}><dt>Zucker</dt><dd>{format(low)}–{format(high)} g</dd></div>
+            </dl>
+          </section>
+        ))}
+        <p className="mt-4 text-sm text-slate">Quellen geprüft zwischen {date(dates[0])} und {date(dates[dates.length - 1])}. Die einzelnen Quellen stehen auf den Produktseiten. <Link className="underline" href="/de/faq#methodik">So berechnen wir die Werte</Link></p>
       </header>
 
       <section className={ui.section} aria-labelledby="alle">
         <div className={ui.sectionHead}><h2 id="alle">Alle {category.name}-Produkte</h2></div>
-        <ProductTable rows={items.map((item) => tableRow(item, "category"))} caption={`${category.name}, sortierbar`} />
+        <ProductTable key={category.id} initialSort={groups.length > 1 ? "density" : "per100"} rows={items.map((item) => tableRow(item, "category"))} caption={`${category.name}, sortierbar`} />
         <nav className={ui.chips} aria-label="Marken">
           {brandIds.map((id) => <Link key={id} href={`/de/marken/${id}`}>{brandById[id]?.name}</Link>)}
         </nav>

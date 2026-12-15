@@ -15,6 +15,7 @@ import {
   servingProtein,
   sizeLabel,
   verificationLabel,
+  varietyNotice,
   type Product,
 } from "@/lib/data/products";
 import { isProductPage, productPageHref, productPageSizes, sizeAnchor } from "@/lib/page-routing";
@@ -101,6 +102,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
             <p className={styles.meta}>{brandName} · {categoryName} · {sizeLabel(product)}</p>
             <h1>Wie viel Protein hat {fullName}?</h1>
             <p className={styles.answer}>{answerText(product, fullName, hero)}</p>
+            {varietyNotice(product) && <p className={styles.sourceLine}><strong>{varietyNotice(product)}</strong></p>}
             <p className={styles.sourceLine}>
               Quelle: {product.source} · {verificationLabel(product)} · geprüft am {formatDate(product.lastCheckedAt)}
             </p>
@@ -231,6 +233,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               )}
             </dl>
             <div className={styles.sourceLinks}>
+              <Link href="/de/faq#methodik">So berechnen wir die Werte</Link>
               <a href={product.sourceUrl} target="_blank" rel="noreferrer">Quelle öffnen <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" /></a>
               <a href={`mailto:${contactEmail}?subject=${encodeURIComponent(`Wert prüfen: ${fullName}`)}`}>Wert falsch? Hinweis senden</a>
             </div>

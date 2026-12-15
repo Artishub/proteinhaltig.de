@@ -42,6 +42,18 @@ try {
   const sitemapProducts = sitemapUrls.filter((url) => /\/de\/produkte\/(?!vergleich$)[^/]+$/.test(url));
   assert(sitemapProducts.length <= indexed.ids.length, `sitemap lists ${sitemapProducts.length} products, allowlist has ${indexed.ids.length}`);
 
+  const listed = new Set(sitemapProducts);
+  for (const id of indexed.ids) {
+    assert(listed.has(`https://${siteHost}/de/produkte/${id}`), `Missing product in sitemap: ${id}`);
+  }
+  const home = await getText("/de");
+  const categoryPaths = sitemapUrls.map((url) => new URL(url).pathname).filter((path) => path.startsWith("/de/kategorien/"));
+  assert(categoryPaths.length > 0, "No categories in sitemap");
+  const homeLinks = new Set([...home.matchAll(/<a\b[^>]*?href="([^"]+)"/g)].map((match) => match[1]));
+  for (const path of categoryPaths) {
+    assert(homeLinks.has(path), `Missing category link on homepage: ${path}`);
+  }
+
   const results = await mapWithLimit(sitemapUrls, 8, async (sitemapUrl) => {
     const parsed = new URL(sitemapUrl);
     const response = await fetch(`${baseUrl}${parsed.pathname}`, { headers: requestHeaders, redirect: "manual" });

@@ -10,11 +10,12 @@ export function productMetaTitle(product: Product, brandName: string) {
   const hero = heroAmount(product);
   const name = `${brandName} ${product.name}`.trim();
   const grams = `${format(hero.grams)} g`;
+  const compact = `${name}: ${grams} Protein/${hero.short.replace(/^pro /, "")}`;
   const candidates = [
     `${name}: ${grams} Protein ${hero.short}`,
-    `${name}: ${grams} Protein/${hero.short.replace(/^pro /, "")}`,
+    compact,
     /protein/i.test(product.name) ? `${name}: ${grams} ${hero.short}` : null,
   ];
   return candidates.find((title) => title !== null && title.length <= preferredTitleLength)
-    ?? `${name}: ${grams} Protein`;
+    ?? compact;
 }

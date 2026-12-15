@@ -187,3 +187,16 @@
 .prose .lead { margin-top: 1rem; }
 .prose .metaLine { margin: 0 0 .6rem; }
 .proseChips { max-width: 44rem; margin-top: 2.5rem; }
+
+.mobileSugar { display: none; }
+
+@media (max-width: 860px) {
+  .mobileSugar { display: block; font-weight: 400; }
+  .productTable { table-layout: fixed; }
+  .productTable th, .productTable td { white-space: normal; padding: .75rem .4rem; }
+  .productTable th:first-child { width: 49%; min-width: 0; overflow-wrap: anywhere; }
+  .productTable .sortButton { text-align: inherit; }
+  .productTable .sortButton svg { flex-shrink: 0; }
+  .productTable td small { display: block; }
+  .statCard dd { font-size: clamp(1.05rem, 5vw, 1.65rem); }
+}

@@ -21,10 +21,10 @@ describe("product meta title", () => {
 
   it("keeps the flavour when the serving label does not fit", () => {
     expect(titleOf("esn-isoclear-whey-protein-isolate-green-apple-908")).toBe(
-      "ESN Isoclear Whey Protein Isolate Green Apple: 23,1 g Protein",
+      "ESN Isoclear Whey Protein Isolate Green Apple: 23,1 g Protein/Portion",
     );
     expect(titleOf("esn-designer-whey-salted-dark-chocolate-908")).toBe(
-      "ESN Designer Whey Salted Dark Chocolate: 21,6 g Protein",
+      "ESN Designer Whey Salted Dark Chocolate: 21,6 g Protein/Portion",
     );
   });
 
@@ -35,6 +35,8 @@ describe("product meta title", () => {
       expect(title, product.id).toMatch(`${brand} ${product.name}:`.trim());
       const grams = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(heroAmount(product).grams);
       expect(title, product.id).toContain(`${grams} g`);
+      const basis = heroAmount(product).short;
+      expect(title.endsWith(basis) || title.endsWith("/" + basis.slice(4)), product.id).toBe(true);
     }
   });
 

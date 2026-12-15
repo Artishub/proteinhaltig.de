@@ -1,5 +1,7 @@
 "use client";
 
+import { productMatcher } from "@/lib/product-search";
+
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -15,6 +17,7 @@ import {
   sizeLabel,
   uniqueProductRepresentatives,
   verificationLabel,
+  varietyNotice,
 } from "@/lib/data/product-utils";
 import { heroAmount } from "@/lib/product-hero";
 
@@ -68,13 +71,13 @@ export function ProductExplorer({ items: pageProducts, brands, categories }: { i
   }, [searchParams, brands, categories]);
 
   const filtered = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
+    const matches = productMatcher(query);
     const matching = pageProducts
       .filter((product) => {
         const brandName = brands.find((item) => item.id === product.brandId)?.name ?? "";
-        const haystack = `${product.name} ${brandName}`.toLowerCase();
+        const categoryName = categories.find((item) => item.id === product.categoryId)?.name ?? "";
         return (
-          (!normalizedQuery || haystack.includes(normalizedQuery)) &&
+          matches(`${product.name} ${brandName} ${categoryName} ${sizeLabel(product)}`) &&
           (brand === "all" || product.brandId === brand) &&
           (category === "all" || product.categoryId === category) &&
           matchesSize(product, size) &&
@@ -93,7 +96,7 @@ export function ProductExplorer({ items: pageProducts, brands, categories }: { i
       if (sort === "total-asc") return compareNullable(packageProtein(a), packageProtein(b), "asc");
       return compareNullable(packageProtein(a), packageProtein(b), "desc");
     });
-  }, [brand, brands, category, excludeLowProtein, pageProducts, query, size, sort]);
+  }, [brand, brands, categories, category, excludeLowProtein, pageProducts, query, size, sort]);
 
   const reset = () => {
     setQuery("");
@@ -238,6 +241,7 @@ export function ProductExplorer({ items: pageProducts, brands, categories }: { i
                   <div className="col-span-2 min-w-0 pr-8 md:col-span-1 md:pr-0">
                     <span className="inline-flex rounded-md bg-paper px-2 py-1 text-xs font-medium text-slate">{categoryData?.name}</span>
                     <h3 className="mt-2 text-base font-medium leading-tight tracking-[-0.02em] md:text-lg">{title}</h3>
+                    {varietyNotice(product) && <p className="mt-1 text-xs text-slate">{varietyNotice(product)}</p>}
                     <p className="mt-1 text-sm text-slate">{subtitle}</p>
                   </div>
                   <Metric label={`pro 100 ${product.unit}`} value={formatOptionalGrams(per100)} />

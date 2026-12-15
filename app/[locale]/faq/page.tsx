@@ -25,6 +25,7 @@ export default function FaqPage() {
         <h1>Häufige Fragen zu Protein</h1>
         <p className={ui.lead}>Die Zahlen in den Antworten kommen direkt aus der Produktdatenbank und ändern sich mit ihr.</p>
         <nav className={ui.chips} aria-label="Themen">
+          <a href="#methodik">Quellen und Berechnung</a>
           {faqCategories.map((category) => <a key={category.id} href={`#${category.id}`}>{category.title}</a>)}
         </nav>
       </header>
@@ -42,6 +43,27 @@ export default function FaqPage() {
           </div>
         </section>
       ))}
+      <section className={`${ui.section} ${styles.group}`} aria-labelledby="methodik">
+        <h2 id="methodik">Quellen und Berechnung</h2>
+        <div className={styles.list}>
+          <article className={styles.item}>
+            <h3>Woher kommen die Angaben?</h3>
+            <p>Wir verwenden Nährwerttabellen von Herstellern, Händlern und aus Nährwertdatenbanken. Auf der Produktseite findest du unter „Quelle“ den Link, die Art der Quelle und das Prüfdatum. Rezepturen können sich ändern. Vergleiche deshalb die Sorte und die Angaben auf deiner Packung.</p>
+            <p>Bei Abweichungen kannst du uns über „Wert falsch? Hinweis senden“ auf der Produktseite die Sorte, Packungsgröße und ein Foto der Nährwerttabelle schicken.</p>
+          </article>
+          <article className={styles.item}>
+            <h3>Wie viel Protein steckt in einer Portion?</h3>
+            <p>Wir multiplizieren die Gramm Protein je 100 g oder 100 ml mit der Portionsgröße in derselben Einheit und teilen durch 100. Für die ganze Packung verwenden wir stattdessen den Packungsinhalt. Eine Portion entspricht nur dann der ganzen Packung, wenn beide gleich groß sind.</p>
+            <p>Für Protein pro 100 kcal teilen wir die Proteinmenge durch die Kilokalorien derselben Menge und multiplizieren mit 100. Wir zeigen Proteinwerte mit höchstens einer Nachkommastelle an.</p>
+          </article>
+          <article className={styles.item}>
+            <h3>Welche Produkte zählen zum Durchschnitt?</h3>
+            <p>Jede Sorte zählt in ihrer Kategorie einmal, auch wenn sie in mehreren Größen erhältlich ist. Für die Berechnung verwenden wir die auf der Produktseite gezeigte Hauptgröße. Alle Sorten zählen gleich viel, unabhängig davon, wie oft sie verkauft werden.</p>
+            <p>Im Preisvergleich teilen wir deinen Packungspreis durch die Gramm Protein der Packung und multiplizieren das Ergebnis mit 25 oder 100. Der Preis gilt nur für die gewählte Größe.</p>
+            <Link href="/de/produkte/vergleich">Produkte und Preise vergleichen</Link>
+          </article>
+        </div>
+      </section>
     </main>
   );
 }

@@ -1,6 +1,9 @@
 "use client";
 
+import { productMatcher } from "@/lib/product-search";
+
 import Link from "next/link";
+import { PackPrice } from "./pack-price";
 import { useSearchParams } from "next/navigation";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronDown, Copy, Search, X } from "lucide-react";
@@ -11,6 +14,7 @@ import {
   packageProtein,
   proteinPer100Kcal,
   servingProtein,
+  varietyNotice,
   sizeLabel,
 } from "@/lib/data/product-utils";
 
@@ -43,7 +47,8 @@ export function ProductComparisonTool({ options }: { options: CompareProduct[] }
   const searchParams = useSearchParams();
   const [selectedIds, setSelectedIds] = useState<string[]>(() => initialSelection(searchParams, options));
   const [copied, setCopied] = useState(false);
-  const selectedProducts = selectedIds.map((id) => options.find((product) => product.id === id)).filter(isProduct);
+  const slots = selectedIds.map((id) => options.find((product) => product.id === id));
+  const selectedProducts = slots.filter(isProduct);
 
   useEffect(() => {
     const params = new URLSearchParams();
@@ -114,9 +119,11 @@ export function ProductComparisonTool({ options }: { options: CompareProduct[] }
                   </button>
                 )}
               </div>
+              {slots[index] && <PackPrice key={selectedId} product={slots[index]} />}
             </div>
           ))}
         </div>
+        <p className="mt-4 text-sm text-slate">Packungspreise sind optional und bleiben nur in diesem Tab. Der geteilte Link enthält die Produktauswahl ohne Preise. <Link className="underline" href="/de/faq#methodik">Rechenweg</Link></p>
       </section>
 
       {selectedProducts.length ? (
@@ -189,6 +196,10 @@ function ProductHeading({ product, compact = false }: { product: CompareProduct;
       <span className="inline-flex rounded-md bg-paper px-2 py-1 text-xs font-medium text-slate">{category}</span>
       <h3 className="mt-2 text-lg font-medium leading-tight">{product.name}</h3>
       <p className="mt-1 text-sm text-slate">{brand} · {sizeLabel(product)}</p>
+      {varietyNotice(product) && <p className="mt-2 text-sm text-slate">{varietyNotice(product)}</p>}
+      <a className="mt-2 block text-xs text-slate underline" href={product.sourceUrl} target="_blank" rel="noreferrer">
+        Quelle geprüft am {product.lastCheckedAt.split("-").reverse().join(".")}
+      </a>
       <Link href={product.href} className="focus-ring mt-4 inline-flex items-center gap-2 rounded-md text-sm font-medium underline decoration-ash underline-offset-4 hover:decoration-marigold">
         Details
         <ArrowRight size={17} strokeWidth={1.75} aria-hidden="true" />
@@ -204,10 +215,10 @@ function ProductCombobox({ value, disabledIds, onChange }: { value: string; disa
   const options = useContext(OptionsContext);
   const selected = options.find((product) => product.id === value);
   const filtered = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
+    const matches = productMatcher(query);
     return options.filter((product) => {
       const brand = product.brandName;
-      return !normalized || `${product.name} ${brand} ${sizeLabel(product)}`.toLowerCase().includes(normalized);
+      return matches(`${product.name} ${brand} ${product.categoryName} ${sizeLabel(product)}`);
     }).slice(0, 50);
   }, [options, query]);
 
@@ -221,7 +232,12 @@ function ProductCombobox({ value, disabledIds, onChange }: { value: string; disa
   }, [open]);
 
   return (
-    <div ref={containerRef} className="relative min-w-0 flex-1">
+    <div ref={containerRef} className="relative min-w-0 flex-1" onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        containerRef.current?.querySelector("button")?.focus();
+      }
+    }}>
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
@@ -240,7 +256,8 @@ function ProductCombobox({ value, disabledIds, onChange }: { value: string; disa
               autoFocus
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Name oder Marke"
+              aria-label="Name, Marke oder Größe"
+              placeholder="Name, Marke oder Größe"
               className="min-w-0 flex-1 bg-transparent text-sm outline-none"
             />
           </div>
@@ -276,7 +293,7 @@ function ProductCombobox({ value, disabledIds, onChange }: { value: string; disa
 
 function initialSelection(searchParams: ReturnType<typeof useSearchParams>, options: CompareProduct[]) {
   const validIds = new Set(options.map((product) => product.id));
-  const ids = (searchParams.get("products")?.split(",") ?? [searchParams.get("product") ?? ""])
+  const ids = Array.from(new Set(searchParams.get("products")?.split(",") ?? [searchParams.get("product") ?? ""]))
     .filter((id) => validIds.has(id))
     .slice(0, 4);
   return [...ids, "", "", "", ""].slice(0, 4);

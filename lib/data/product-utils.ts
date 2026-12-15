@@ -137,3 +137,12 @@ function representativeScore(product: Product) {
   if (!product.packageSize) return 999;
   return Math.abs(product.packageSize - 200);
 }
+
+// Only surface explicit caveats, never historical references to replaced family values.
+export function varietyNotice(product: Pick<Product, "note">) {
+  if (/^Familienwert\b/i.test(product.note)) return "Werte der Produktreihe. Diese Sorte kann abweichen.";
+  if (/Sortenwerte (können )?abweichen|sortenabhängige Abweichungen|gilt laut .* für alle Sorten/i.test(product.note)) {
+    return "Nährwerte können je nach Sorte abweichen.";
+  }
+  return null;
+}
