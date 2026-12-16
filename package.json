@@ -18,6 +18,7 @@
     "test:indexability": "node scripts/validate-indexability.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/space-grotesk": "5.3.1",
     "framer-motion": "^12.18.1",
     "lucide-react": "^0.468.0",
     "next": "^15.3.4",

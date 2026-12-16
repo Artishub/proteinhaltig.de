@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --font-display: "Space Grotesk Variable";
   --ink: #1f1a16;
   --paper: #f6f2ec;
   --mist: #fdfbf8;
