@@ -10,6 +10,7 @@ import { heroAmount } from "@/lib/product-hero";
 import { dgeProteinUrl } from "@/lib/protein-context";
 import { pageMetadata } from "@/lib/seo";
 import { isSearchIndexablePage } from "@/lib/seo-index";
+import { siteUrl } from "@/lib/site";
 
 const path = "/de/proteinbedarf-rechner";
 
@@ -38,9 +39,33 @@ export default function ProteinCalculatorPage() {
     };
   });
   const combos = thirtyGramCombos();
+  const url = `${siteUrl}${path}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Startseite", item: `${siteUrl}/de` },
+          { "@type": "ListItem", position: 2, name: "Proteinbedarf berechnen", item: url },
+        ],
+      },
+      {
+        "@type": "WebApplication",
+        name: "Proteinbedarf-Rechner",
+        description: "Proteinbedarf nach Körpergewicht und Alter laut DGE berechnen und mit Produkten aus der Datenbank kombinieren.",
+        url,
+        applicationCategory: "HealthApplication",
+        operatingSystem: "Any",
+        inLanguage: "de",
+        isAccessibleForFree: true,
+      },
+    ],
+  };
 
   return (
     <main className={ui.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className={ui.pageHead}>
         <h1>Proteinbedarf berechnen</h1>
         <p className={ui.lead}>Körpergewicht mal Referenzwert der DGE ergibt die empfohlene Proteinmenge pro Tag. Darunter kannst du Produkte aus der Datenbank zusammenrechnen.</p>

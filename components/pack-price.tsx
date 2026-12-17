@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { packageProtein, sizeLabel } from "@/lib/data/product-utils";
 import { proteinPrice } from "@/lib/protein-price";
 import type { CompareProduct } from "./product-comparison-tool";
@@ -19,6 +20,7 @@ export function PackPrice({ product }: { product: CompareProduct }) {
         Packungspreis für {sizeLabel(product)} in €
         <span className="sr-only"> für {name}</span>
         <input inputMode="decimal" value={input} onChange={(event) => setInput(event.target.value)}
+          onBlur={() => { if (price) trackEvent("pack_price_calculate", { product_id: product.id }); }}
           aria-invalid={Boolean(input && !price)} placeholder="z. B. 1,99"
           className="focus-ring mt-1 block w-full rounded-md border border-ash bg-paper p-2 text-base" />
       </label>

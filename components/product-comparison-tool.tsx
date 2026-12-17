@@ -4,6 +4,7 @@ import { productMatcher } from "@/lib/product-search";
 
 import Link from "next/link";
 import { PackPrice } from "./pack-price";
+import { trackEvent } from "@/lib/analytics";
 import { useSearchParams } from "next/navigation";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronDown, Copy, Search, X } from "lucide-react";
@@ -61,11 +62,13 @@ export function ProductComparisonTool({ options }: { options: CompareProduct[] }
 
   const setSlot = (index: number, id: string) => {
     setSelectedIds((current) => current.map((value, slot) => slot === index ? id : value));
+    if (id) trackEvent("compare_add", { product_id: id, slot: index + 1 });
   };
 
   const copyLink = async () => {
     await navigator.clipboard.writeText(window.location.href);
     setCopied(true);
+    trackEvent("compare_share", { count: selectedProducts.length });
   };
 
   return (

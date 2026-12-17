@@ -3,11 +3,14 @@ import ui from "@/components/ui/ui.module.css";
 import { pageMetadata } from "@/lib/seo";
 import { contactEmail } from "@/lib/site";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Impressum",
-  description: "Impressum von Proteinhaltig.de mit Anbieterkennzeichnung, Kontakt per E-Mail und Hinweis zur Verantwortung für Inhalte.",
-  path: "/de/impressum",
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Impressum",
+    description: "Impressum von Proteinhaltig.de mit Anbieterkennzeichnung, Kontakt per E-Mail und Hinweis zur Verantwortung für Inhalte.",
+    path: "/de/impressum",
+  }),
+  robots: { index: false, follow: true },
+};
 
 export default function ImpressumPage() {
   return (

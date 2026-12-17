@@ -38,8 +38,10 @@ export function isSearchIndexableCategory(categoryId: string) {
   return searchIndexableCategoryIds.includes(categoryId);
 }
 
-// Standalone tools and new static pages. Empty until the user approves them for the index.
-export const searchIndexablePaths: string[] = [];
+// Standalone tools and new static pages.
+export const searchIndexablePaths: string[] = [
+  "/de/proteinbedarf-rechner",
+];
 
 export function isSearchIndexablePage(path: string) {
   return searchIndexablePaths.includes(path);

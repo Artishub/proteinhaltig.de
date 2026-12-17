@@ -1,0 +1,32 @@
+# Proteinhaltig.de
+
+> Unabhängige deutsche Datenbank für Proteinprodukte (Riegel, Pulver, Drinks, Skyr, Quark, Pudding, Joghurt, Snacks und pflanzliche Alternativen). Alle Nährwerte enthalten Quelle, Verifizierungsstatus und Prüfdatum.
+
+## Methodik & Datenbasis
+- Alle Angaben basieren auf Hersteller-, Händler- oder Nährwertdatenbank-Quellen mit Prüfdatum.
+- Kennzahlen pro Produkt: Protein pro 100 g/ml, Protein pro Portion oder Packung, Kalorien pro 100 g/ml, Protein pro 100 kcal sowie Energieanteil aus Protein (EU-Verordnung 1924/2006: ab 12 % „Proteinquelle“, ab 20 % „hoher Proteingehalt“).
+- Tages-Referenzwerte: 50 g Referenzmenge (EU-LMIV 1169/2011) sowie DGE-Referenzwerte (0,8 g/kg Körpergewicht, ab 65 Jahren 1,0 g/kg).
+
+## Zentrale Seiten
+- [Startseite](https://www.proteinhaltig.de/de): Überblick, Suche, Protein-Kalorien-Verteilung und Kategorienvergleich.
+- [Produktdatenbank](https://www.proteinhaltig.de/de/produkte): Alle Proteinprodukte filterbar nach Marke, Kategorie und Packungsgröße.
+- [Direktvergleich](https://www.proteinhaltig.de/de/produkte/vergleich): Bis zu 4 Produkte inkl. Preis pro 25 g / 100 g Protein vergleichen.
+- [Proteinbedarf-Rechner](https://www.proteinhaltig.de/de/proteinbedarf-rechner): DGE-Tagesbedarf berechnen und mit Produkten aus der Datenbank kombinieren.
+- [FAQ](https://www.proteinhaltig.de/de/faq): Häufige Fragen zu Proteinwerten, EU-Grenzwerten und Rechenweg.
+
+## Kategorien
+- [Proteinriegel](https://www.proteinhaltig.de/de/kategorien/protein-bar)
+- [Proteinpulver](https://www.proteinhaltig.de/de/kategorien/protein-powder)
+- [Protein-Drinks & Shakes](https://www.proteinhaltig.de/de/kategorien/protein-drink)
+- [Skyr & Quark](https://www.proteinhaltig.de/de/kategorien/skyr-quark)
+- [Protein-Joghurt](https://www.proteinhaltig.de/de/kategorien/protein-yogurt)
+- [Protein-Pudding](https://www.proteinhaltig.de/de/kategorien/protein-pudding)
+- [Pflanzliches Protein](https://www.proteinhaltig.de/de/kategorien/plant-protein)
+- [Protein-Snacks](https://www.proteinhaltig.de/de/kategorien/protein-snack)
+
+## Wissen & Ratgeber
+- [Protein pro 100 g verstehen](https://www.proteinhaltig.de/de/wissen/protein-pro-100g-verstehen)
+- [Proteinriegel vergleichen](https://www.proteinhaltig.de/de/wissen/proteinriegel-vergleichen)
+- [Protein-Joghurt, Skyr und Quark](https://www.proteinhaltig.de/de/wissen/protein-joghurt-skyr-quark)
+- [Proteinpulver und Portionsgröße](https://www.proteinhaltig.de/de/wissen/proteinpulver-portionsgroesse)
+- [Pflanzliches Protein vergleichen](https://www.proteinhaltig.de/de/wissen/pflanzliches-protein-vergleichen)

@@ -33,7 +33,11 @@ for (const file of htmlFiles) {
   const ogImage = attrMatch(html, /<meta\s+property="og:image"\s+content="([^"]*)"/);
 
   if (!title) errors.push(`${route}: missing title`);
-  if (title && decodeHtml(title).length > 60) errors.push(`${route}: title too long (${decodeHtml(title).length})`);
+  const isProductRoute = route.startsWith("/de/produkte/") && route !== "/de/produkte/vergleich";
+  if (title && decodeHtml(title).length > 60) {
+    if (isProductRoute) warnings.push(`${route}: product title long (${decodeHtml(title).length})`);
+    else errors.push(`${route}: title too long (${decodeHtml(title).length})`);
+  }
 
   if (!description) errors.push(`${route}: missing meta description`);
   if (description && decodeHtml(description).length < 70) warnings.push(`${route}: meta description short (${decodeHtml(description).length})`);

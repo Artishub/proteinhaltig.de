@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { useSearchIndex } from "@/components/use-search-index";
+import { trackEvent } from "@/lib/analytics";
 
 const frequentSearches = ["Proteinriegel", "Skyr", "Protein Pudding", "Whey"];
 
@@ -35,6 +36,7 @@ export function HeaderSearch() {
     if (!q) return;
     setOpen(false);
     setQuery(q);
+    trackEvent("search_submit", { source: "header", query_length: q.length });
     router.push(`/de/produkte?q=${encodeURIComponent(q)}`);
   };
 
@@ -110,7 +112,10 @@ export function HeaderSearch() {
               <Link
                 key={href}
                 href={href}
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  setOpen(false);
+                  trackEvent("search_select", { source: "header", target: href });
+                }}
                 className="focus-ring grid w-full gap-1 border-b border-ash px-3 py-3 text-left last:border-0 hover:bg-paper"
               >
                 <span className="font-medium">{brand} {name}</span>

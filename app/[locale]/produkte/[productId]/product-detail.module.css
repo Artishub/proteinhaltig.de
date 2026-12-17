@@ -16,6 +16,12 @@
 .header h1 { margin: 0; font-size: clamp(2.1rem, 4.4vw, 3.6rem); font-weight: 600; line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; }
 .answer { max-width: 38rem; margin: 1.3rem 0 0; font-size: 1.15rem; line-height: 1.55; }
 .sourceLine { max-width: 38rem; margin: 1rem 0 0; color: var(--slate); font-size: .82rem; line-height: 1.5; }
+.heroActions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.35rem; }
+.primaryAction, .secondaryAction { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .55rem 1rem; border-radius: 999px; font-size: .88rem; font-weight: 600; transition: opacity .15s, border-color .15s; }
+.primaryAction { border: 1px solid var(--ink); background: var(--ink); color: var(--paper); }
+.primaryAction:hover { opacity: .88; }
+.secondaryAction { border: 1px solid var(--line); background: var(--mist); color: var(--ink); }
+.secondaryAction:hover { border-color: var(--ink); }
 
 .factCard { padding: 1.6rem; border-radius: 4px 28px 28px 28px; border-top: 6px solid var(--accent); background: var(--stage); color: var(--stage-ink); box-shadow: 0 40px 80px -48px rgba(23, 32, 29, .6); }
 .factLabel { margin: 0; color: var(--stage-muted); font-size: .9rem; font-weight: 600; }

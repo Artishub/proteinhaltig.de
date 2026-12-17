@@ -3,11 +3,14 @@ import ui from "@/components/ui/ui.module.css";
 import { pageMetadata } from "@/lib/seo";
 import { contactEmail } from "@/lib/site";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Nutzungsbedingungen",
-  description: "Nutzungsbedingungen für Proteinhaltig.de: Herkunft der Nährwerte, Prüfdatum, keine Ernährungsberatung und Kontakt für Korrekturen.",
-  path: "/de/nutzungsbedingungen",
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Nutzungsbedingungen",
+    description: "Nutzungsbedingungen für Proteinhaltig.de: Herkunft der Nährwerte, Prüfdatum, keine Ernährungsberatung und Kontakt für Korrekturen.",
+    path: "/de/nutzungsbedingungen",
+  }),
+  robots: { index: false, follow: true },
+};
 
 export default function TermsPage() {
   return (

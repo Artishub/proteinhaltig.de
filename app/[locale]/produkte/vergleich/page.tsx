@@ -9,8 +9,8 @@ import { productPageHref } from "@/lib/page-routing";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Proteinprodukte vergleichen",
-  description: "Vergleiche bis zu vier Proteinprodukte nach Protein, Energie, Packungsgröße und weiteren Nährwerten.",
+  title: "Proteinprodukte direkt vergleichen",
+  description: "Vergleiche bis zu vier Proteinprodukte direkt nach Protein pro 100 g, Portion, Kalorien, Zucker und Packungspreis.",
   path: "/de/produkte/vergleich",
 });
 

@@ -92,7 +92,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
         <nav aria-label="Brotkrumen" className={styles.breadcrumb}>
           <Link href="/de">Startseite</Link>
           <span aria-hidden="true">/</span>
-          <Link href="/de/produkte">Produkte</Link>
+          <Link href="/de/kategorien">Kategorien</Link>
+          <span aria-hidden="true">/</span>
+          <Link href={`/de/kategorien/${product.categoryId}`}>{categoryName}</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{product.name}</span>
         </nav>
@@ -106,6 +108,19 @@ export default async function ProductDetailPage({ params }: PageProps) {
             <p className={styles.sourceLine}>
               Quelle: {product.source} · {verificationLabel(product)} · geprüft am {formatDate(product.lastCheckedAt)}
             </p>
+            <div className={styles.heroActions}>
+              <Link href={`/de/produkte/vergleich?product=${product.id}`} rel="nofollow" className={styles.primaryAction}>
+                Direkt vergleichen
+              </Link>
+              {alternatives.length > 0 && (
+                <a href="#mehr-protein" className={styles.secondaryAction}>
+                  Mehr Protein ({alternatives.length})
+                </a>
+              )}
+              <Link href={`/de/kategorien/${product.categoryId}`} className={styles.secondaryAction}>
+                Alle {categoryName}
+              </Link>
+            </div>
           </div>
 
           <section className={styles.factCard} aria-label={`Protein in ${fullName}`}>
@@ -268,7 +283,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(product)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productPageJsonLd(product, fullName, categoryName, answerText(product, fullName, hero))) }}
       />
     </main>
   );
@@ -318,14 +333,29 @@ function knowledgeTitle(product: Product) {
   return knowledge[product.categoryId]?.[1] ?? "Protein pro 100 g verstehen";
 }
 
-function breadcrumbJsonLd(product: Product) {
+function productPageJsonLd(product: Product, fullName: string, categoryName: string, description: string) {
+  const url = `${siteUrl}/de/produkte/${product.id}`;
   return {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Startseite", item: `${siteUrl}/de` },
-      { "@type": "ListItem", position: 2, name: "Produkte", item: `${siteUrl}/de/produkte` },
-      { "@type": "ListItem", position: 3, name: product.name, item: `${siteUrl}/de/produkte/${product.id}` },
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Startseite", item: `${siteUrl}/de` },
+          { "@type": "ListItem", position: 2, name: "Kategorien", item: `${siteUrl}/de/kategorien` },
+          { "@type": "ListItem", position: 3, name: categoryName, item: `${siteUrl}/de/kategorien/${product.categoryId}` },
+          { "@type": "ListItem", position: 4, name: product.name, item: url },
+        ],
+      },
+      {
+        "@type": "WebPage",
+        name: `Wie viel Protein hat ${fullName}?`,
+        description,
+        url,
+        inLanguage: "de",
+        dateModified: product.lastCheckedAt,
+        isPartOf: { "@type": "WebSite", name: "Proteinhaltig.de", url: `${siteUrl}/de` },
+      },
     ],
   };
 }

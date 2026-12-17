@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Plus, X } from "lucide-react";
 import ui from "@/components/ui/ui.module.css";
+import { trackEvent } from "@/lib/analytics";
 import styles from "./protein-calculator.module.css";
 
 export type CalculatorProduct = {
@@ -53,6 +54,7 @@ export function ProteinCalculator({ products, dgeUrl }: { products: CalculatorPr
 
   function add(product: CalculatorProduct) {
     setLines((current) => (current.some((line) => line.id === product.id) || current.length >= 5 ? current : [...current, { id: product.id, amount: product.defaultAmount }]));
+    trackEvent("calculator_add_product", { product_id: product.id });
     setQuery("");
   }
 

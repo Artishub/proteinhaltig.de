@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HomePage } from "@/components/home-page";
 import { pageMetadata } from "@/lib/seo";
+import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Proteinprodukte vergleichen",
@@ -11,6 +12,33 @@ export const metadata: Metadata = pageMetadata({
 // The showcase rotates daily.
 export const revalidate = 86400;
 
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "Proteinhaltig.de",
+      url: `${siteUrl}/de`,
+      inLanguage: "de",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${siteUrl}/de/produkte?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@type": "Organization",
+      name: "Proteinhaltig.de",
+      url: `${siteUrl}/de`,
+    },
+  ],
+};
+
 export default function Page() {
-  return <HomePage />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }} />
+      <HomePage />
+    </>
+  );
 }

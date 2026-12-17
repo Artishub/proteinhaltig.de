@@ -11,6 +11,7 @@ import { skyrStats } from "@/lib/content/skyr";
 import { categoryProducts, groupStats, tableRow } from "@/lib/listing";
 import { fitTitle, pageMetadata } from "@/lib/seo";
 import { isSearchIndexableCategory } from "@/lib/seo-index";
+import { siteUrl } from "@/lib/site";
 
 type PageProps = { params: Promise<{ categoryId: string; locale: string }> };
 
@@ -83,8 +84,32 @@ export default async function CategoryPage({ params }: PageProps) {
     return `${brandById[product.brandId]?.name ?? ""} ${product.name}`.trim();
   };
 
+  const categoryUrl = `${siteUrl}/de/kategorien/${category.id}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Startseite", item: `${siteUrl}/de` },
+          { "@type": "ListItem", position: 2, name: "Kategorien", item: `${siteUrl}/de/kategorien` },
+          { "@type": "ListItem", position: 3, name: category.name, item: categoryUrl },
+        ],
+      },
+      {
+        "@type": "CollectionPage",
+        name: headingFor(category.id, category.name),
+        description: metaDescription(category.id, category.name, stats),
+        url: categoryUrl,
+        inLanguage: "de",
+        isPartOf: { "@type": "WebSite", name: "Proteinhaltig.de", url: `${siteUrl}/de` },
+      },
+    ],
+  };
+
   return (
     <main className={ui.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="Brotkrumen" className={ui.breadcrumb}>
         <Link href="/de">Startseite</Link><span aria-hidden="true">/</span>
         <Link href="/de/kategorien">Kategorien</Link><span aria-hidden="true">/</span>

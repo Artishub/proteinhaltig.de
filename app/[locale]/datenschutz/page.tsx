@@ -3,11 +3,14 @@ import { CookieSettingsButton } from "@/components/cookie-consent";
 import { pageMetadata } from "@/lib/seo";
 import { contactEmail, newsletterEnabled } from "@/lib/site";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Datenschutz",
-  description: "Datenschutzhinweise von Proteinhaltig.de zu Hosting, Cloudflare, Google Analytics mit Einwilligung und Kontakt per E-Mail.",
-  path: "/de/datenschutz",
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Datenschutz",
+    description: "Datenschutzhinweise von Proteinhaltig.de zu Hosting, Cloudflare, Google Analytics mit Einwilligung und Kontakt per E-Mail.",
+    path: "/de/datenschutz",
+  }),
+  robots: { index: false, follow: true },
+};
 
 const updatedAt = "7. Oktober 2026";
 const linkClass = "underline decoration-smoke underline-offset-4 hover:decoration-ink";
