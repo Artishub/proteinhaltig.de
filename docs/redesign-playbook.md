@@ -38,7 +38,7 @@ Stand: 5. Oktober 2026. Übertragen vom Playbook in `artishub/zuckerhaltig.de` (
 | 1 | 404 gibt nur `noindex` aus | `app/layout.tsx` |
 | 1 | Seed nur mit Quelldaten, neue Feldnamen, Prüfung verbietet `faq`/`computed` | `lib/data/products.seed.json`, `scripts/validate-products-data.mjs` |
 | 1 | 2.192 generierte FAQ-Antworten, FAQPage-Schema und Intro-Baustein entfernt | `app/[locale]/produkte/[productId]/page.tsx` |
-| 1 | Eine Seite pro Produkt, Weiterleitungen in der Middleware | `lib/page-routing.ts`, `lib/product-redirects.ts`, `middleware.ts` |
+| 1 | Eine Seite pro Produkt, Weiterleitungen in der Middleware | `lib/page-routing.ts`, `lib/product-redirects.ts`, `proxy.ts` |
 | 1 | Produktliste blendete 334 Produkte aus (Max-Regler), behoben | `components/product-explorer.tsx` |
 | 1 | `CLAUDE.md`, Skills, `npm run product`, Lint, Tests, `seo:check`, CI | `.claude/skills/`, `scripts/` |
 | 2 | Protein-Logik mit geprüften Quellen | `lib/protein-context.ts`, `lib/product-facts.ts` |

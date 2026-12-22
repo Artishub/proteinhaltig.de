@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Proteinhaltig.de: a German, SEO-driven database of protein products (Next.js 15 App Router, React 19, TypeScript, Tailwind). Rules for all agents live in `AGENTS.md`. Read `.agents/*.md` only when the task needs them.
+Proteinhaltig.de: a German, SEO-driven database of protein products (Next.js 16 App Router, React 19, TypeScript, Tailwind). Rules for all agents live in `AGENTS.md`. Read `.agents/*.md` only when the task needs them.
 
 ## Commands
 
@@ -26,7 +26,7 @@ Run `typecheck`, `lint`, `test` and `build` after code or data changes, plus `se
 **One page per product:** `lib/page-routing.ts`.
 - Sizes of a product (same `brandId` + `name`) share one page: the size with the most impressions in `lib/data/search-console-pages.json` (export 2026-10-05). Other sizes redirect to it with `#groesse-<size>-<unit>`.
 - `legacyProductRedirects` holds old product URLs; targets resolve through `productPageHref`, so every old URL takes exactly one hop.
-- `middleware.ts` answers all product redirects from `lib/product-redirects.ts` (308) and sends the apex domain to `https://www.proteinhaltig.de`.
+- `proxy.ts` answers all product redirects from `lib/product-redirects.ts` (308) and sends the apex domain to `https://www.proteinhaltig.de`.
 - Build internal product links with `productPageHref()` so they never point at a redirect.
 
 **Indexing is allowlist-based:** `lib/seo-index.ts` reads `lib/data/indexed-products.json`.
