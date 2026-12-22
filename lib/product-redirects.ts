@@ -1,7 +1,7 @@
 import { products } from "@/lib/data/products";
 import { legacyProductRedirects, legacyRedirectTarget, productRedirectTarget } from "@/lib/page-routing";
 
-// Every /de/produkte/<id> that redirects, resolved once. The middleware answers these directly,
+// Every /de/produkte/<id> that redirects, resolved once. proxy.ts answers these directly,
 // so a redirect never goes through a page render.
 const targets = new Map<string, string>();
 
