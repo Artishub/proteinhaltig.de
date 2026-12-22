@@ -59,3 +59,41 @@ export function groupStats(items: Product[]): GroupStats | null {
     units: new Set(items.map((item) => item.unit)),
   };
 }
+
+// Store brands people search for by the shop's name ("proteinriegel rossmann"), not by the brand name.
+export const storeByBrand: Record<string, string> = {
+  "aldi-sports": "ALDI",
+  "dm-sportness": "dm",
+  wellmix: "Rossmann",
+};
+
+export type BrandRow = {
+  brandId: string;
+  name: string;
+  store: string | null;
+  count: number;
+  protein: number;
+  sugar: number;
+  portion: { min: number; max: number } | null;
+};
+
+// Averages per brand, highest protein first. Brands with fewer products than `minCount` say little about the brand.
+export function brandRows(items: Product[], minCount = 3): BrandRow[] {
+  const average = (group: Product[], value: (product: Product) => number) => group.reduce((sum, product) => sum + value(product), 0) / group.length;
+  return Array.from(new Set(items.map((item) => item.brandId)))
+    .map((brandId) => {
+      const group = items.filter((item) => item.brandId === brandId);
+      const portions = group.map(heroAmount).filter((hero) => hero.basis !== "per100").map((hero) => hero.grams);
+      return {
+        brandId,
+        name: brandById[brandId]?.name ?? "",
+        store: storeByBrand[brandId] ?? null,
+        count: group.length,
+        protein: average(group, proteinPer100),
+        sugar: average(group, (product) => product.nutritionPer100.sugar),
+        portion: portions.length === group.length ? { min: Math.min(...portions), max: Math.max(...portions) } : null,
+      };
+    })
+    .filter((row) => row.count >= minCount)
+    .sort((a, b) => b.protein - a.protein);
+}

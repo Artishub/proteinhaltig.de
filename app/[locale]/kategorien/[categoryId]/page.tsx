@@ -8,7 +8,7 @@ import { categories, categoryById } from "@/lib/data/categories";
 import { proteinPer100, proteinPer100Kcal } from "@/lib/data/products";
 import { productPageHref } from "@/lib/page-routing";
 import { skyrStats } from "@/lib/content/skyr";
-import { categoryProducts, groupStats, tableRow } from "@/lib/listing";
+import { brandRows, categoryProducts, groupStats, tableRow } from "@/lib/listing";
 import { fitTitle, pageMetadata } from "@/lib/seo";
 import { isSearchIndexableCategory } from "@/lib/seo-index";
 import { siteUrl } from "@/lib/site";
@@ -146,6 +146,8 @@ export default async function CategoryPage({ params }: PageProps) {
         <p className="mt-4 text-sm text-slate">Quellen geprüft zwischen {date(dates[0])} und {date(dates[dates.length - 1])}. Die einzelnen Quellen stehen auf den Produktseiten. <Link className="underline" href="/de/faq#methodik">So berechnen wir die Werte</Link></p>
       </header>
 
+      {category.id === "protein-bar" && <BarBrands items={items} />}
+
       <section className={ui.section} aria-labelledby="alle">
         <div className={ui.sectionHead}><h2 id="alle">Alle {category.name}-Produkte</h2></div>
         <ProductTable key={category.id} initialSort={groups.length > 1 ? "density" : "per100"} rows={items.map((item) => tableRow(item, "category"))} caption={`${category.name}, sortierbar`} />
@@ -155,4 +157,50 @@ export default async function CategoryPage({ params }: PageProps) {
       </section>
     </main>
   );
+}
+
+// People search bars by shop ("proteinriegel aldi", "proteinriegel rossmann"), so the store brands are named with their shop.
+function BarBrands({ items }: { items: Parameters<typeof brandRows>[0] }) {
+  const rows = brandRows(items);
+  const stores = rows.filter((row) => row.store);
+
+  return (
+    <section className={ui.section} aria-labelledby="marken">
+      <div className={ui.sectionHead}><h2 id="marken">Proteinriegel von {new Intl.ListFormat("de-DE").format(stores.map((row) => row.store!).sort((a, b) => a.localeCompare(b, "de")))} neben bekannten Marken</h2></div>
+      <p className="mt-3 max-w-3xl leading-7 text-slate">
+        Protein pro 100 g im Durchschnitt der erfassten Riegel: {stores.map((row) => `${row.name.includes(row.store!) ? row.name : `${row.name} von ${row.store}`} ${format(row.protein)} g`).join(", ")}. Marken mit weniger als drei Riegeln fehlen in der Tabelle.
+      </p>
+      <div className={ui.tableCard}>
+        <table className={ui.table}>
+          <thead>
+            <tr>
+              <th scope="col">Marke</th>
+              <th scope="col" className={ui.hideMobile}>Riegel</th>
+              <th scope="col">Ø <span className={ui.hideMobile}>Protein </span>pro 100 g</th>
+              <th scope="col"><span className={ui.hideMobile}>Protein </span>pro Riegel</th>
+              <th scope="col" className={ui.hideMobile}>Ø Zucker pro 100 g</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.brandId}>
+                <th scope="row" style={{ minWidth: "7.5rem" }}>
+                  <Link href={`/de/marken/${row.brandId}`}>{row.name}</Link>
+                  {row.store && <small className="block">Eigenmarke von {row.store}</small>}
+                </th>
+                <td className={ui.hideMobile}>{row.count}</td>
+                <td>{format(row.protein)} g</td>
+                <td>{row.portion ? `${portionRange(row.portion)} g` : "–"}</td>
+                <td className={ui.hideMobile}>{format(row.sugar)} g</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function portionRange({ min, max }: { min: number; max: number }) {
+  return format(min) === format(max) ? format(min) : `${format(min)}–${format(max)}`;
 }
