@@ -29,4 +29,4 @@
 .progressBar { height: 10px; overflow: hidden; border-radius: 999px; background: var(--ash); }
 .progressBar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
 .progress p { margin: .45rem 0 0; color: var(--slate); font-size: .85rem; }
-@media (max-width: 860px) { .calculator { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .calculator { grid-template-columns: minmax(0, 1fr); } }
