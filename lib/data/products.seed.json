@@ -163,6 +163,30 @@
     {
       "id": "vly",
       "name": "vly"
+    },
+    {
+      "id": "aldi-sports",
+      "name": "ALDI Sports"
+    },
+    {
+      "id": "wellmix",
+      "name": "WellMix"
+    },
+    {
+      "id": "koro",
+      "name": "KoRo"
+    },
+    {
+      "id": "fage",
+      "name": "Fage"
+    },
+    {
+      "id": "greco",
+      "name": "Greco"
+    },
+    {
+      "id": "mevgal",
+      "name": "Mevgal"
     }
   ],
   "categories": [
@@ -15619,6 +15643,446 @@
       "note": "Werte der Sorte aus der ESN-Nährwerttabelle; Kohlenhydrate enthalten 23–30 g mehrwertige Alkohole.",
       "verificationStatus": "manufacturer_verified",
       "lastCheckedAt": "2026-10-05"
+    },
+    {
+      "id": "aldi-sports-high-protein-riegel-nougat-45",
+      "name": "High Protein Riegel Nougat",
+      "brandId": "aldi-sports",
+      "categoryId": "protein-bar",
+      "packageSize": 45,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1537,
+        "energyKcal": 369,
+        "fat": 15,
+        "carbohydrates": 23,
+        "sugar": 3.7,
+        "protein": 36,
+        "salt": 0.19
+      },
+      "source": "ALDI SÜD Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.aldi-sued.de/produkt/aldi-sports-high-protein-riegel-3-x-45-g-nougat-000000000659476001",
+      "note": "Nährwerte pro 100 g von ALDI SÜD (Anbieter der Eigenmarke ALDI Sports). Verkauft als Packung mit 3 × 45 g.",
+      "verificationStatus": "manufacturer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "aldi-sports-high-protein-riegel-erdbeere-45",
+      "name": "High Protein Riegel Erdbeere",
+      "brandId": "aldi-sports",
+      "categoryId": "protein-bar",
+      "packageSize": 45,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1620,
+        "energyKcal": 388,
+        "fat": 16,
+        "carbohydrates": 30,
+        "sugar": 3,
+        "protein": 38,
+        "salt": 0.36
+      },
+      "source": "ALDI SÜD Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.aldi-sued.de/produkt/aldi-sports-high-protein-riegel-3-x-45-g-erdbeere-000000000659476002",
+      "note": "Nährwerte pro 100 g von ALDI SÜD (Anbieter der Eigenmarke ALDI Sports). Verkauft als Packung mit 3 × 45 g. Kohlenhydrate enthalten 26 g mehrwertige Alkohole.",
+      "verificationStatus": "manufacturer_verified",
+      "lastCheckedAt": "2026-12-12"
+    },
+    {
+      "id": "aldi-sports-erdnuss-proteinriegel-white-chocolate-salted-peanut-46",
+      "name": "Erdnuss Proteinriegel White Chocolate-Salted Peanut",
+      "brandId": "aldi-sports",
+      "categoryId": "protein-bar",
+      "packageSize": 46,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 2073,
+        "energyKcal": 500,
+        "fat": 35,
+        "carbohydrates": 29,
+        "sugar": 4,
+        "protein": 22,
+        "salt": 0.9
+      },
+      "source": "ALDI SÜD Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.aldi-sued.de/produkt/aldi-sports-erdnuss-proteinriegel-46-g-white-chocolate-salted-peanut-000000000586082001",
+      "note": "Nährwerte pro 100 g von ALDI SÜD (Anbieter der Eigenmarke ALDI Sports).",
+      "verificationStatus": "manufacturer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "aldi-sports-erdnuss-proteinriegel-dark-chocolate-peanut-46",
+      "name": "Erdnuss Proteinriegel Dark Chocolate-Peanut",
+      "brandId": "aldi-sports",
+      "categoryId": "protein-bar",
+      "packageSize": 46,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 2049,
+        "energyKcal": 494,
+        "fat": 34,
+        "carbohydrates": 29,
+        "sugar": 3.2,
+        "protein": 22,
+        "salt": 0.15
+      },
+      "source": "ALDI SÜD Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.aldi-sued.de/produkt/aldi-sports-erdnuss-proteinriegel-46-g-dark-chocolate-peanut-000000000586082002",
+      "note": "Nährwerte pro 100 g von ALDI SÜD (Anbieter der Eigenmarke ALDI Sports).",
+      "verificationStatus": "manufacturer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "aldi-sports-filled-protein-riegel-strawberry-yogurt-45",
+      "name": "Filled Protein Riegel Strawberry-Yogurt",
+      "brandId": "aldi-sports",
+      "categoryId": "protein-bar",
+      "packageSize": 45,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1723,
+        "energyKcal": 413,
+        "fat": 20,
+        "carbohydrates": 35,
+        "sugar": 4.3,
+        "protein": 34,
+        "salt": 0.4
+      },
+      "source": "ALDI SÜD Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.aldi-sued.de/produkt/aldi-sports-filled-protein-riegel-45-g-strawberry-yogurt-000000000551800002",
+      "note": "Nährwerte pro 100 g von ALDI SÜD (Anbieter der Eigenmarke ALDI Sports).",
+      "verificationStatus": "manufacturer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "wellmix-proteinriegel-32-chocolate-35",
+      "name": "Proteinriegel 32% Chocolate",
+      "brandId": "wellmix",
+      "categoryId": "protein-bar",
+      "packageSize": 35,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1508,
+        "energyKcal": 362,
+        "fat": 15,
+        "carbohydrates": 27,
+        "sugar": 3.4,
+        "protein": 32,
+        "salt": 0.81
+      },
+      "source": "Rossmann Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.rossmann.de/de/lebensmittel-wellmix-proteinriegel-chocolate-flavour/p/4068134122667",
+      "note": "Nährwerte pro 100 g von Rossmann (Anbieter der Eigenmarke WellMix).",
+      "verificationStatus": "manufacturer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "wellmix-proteinriegel-32-coconut-35",
+      "name": "Proteinriegel 32% Coconut",
+      "brandId": "wellmix",
+      "categoryId": "protein-bar",
+      "packageSize": 35,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1541,
+        "energyKcal": 370,
+        "fat": 17,
+        "carbohydrates": 25,
+        "sugar": 2,
+        "protein": 32,
+        "salt": 0.8
+      },
+      "source": "Rossmann Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.rossmann.de/de/lebensmittel-wellmix-proteinriegel-coconut-flavour/p/4068134122650",
+      "note": "Nährwerte pro 100 g von Rossmann (Anbieter der Eigenmarke WellMix).",
+      "verificationStatus": "manufacturer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "wellmix-proteinriegel-33-dark-cookie-45",
+      "name": "Proteinriegel 33% Dark Cookie",
+      "brandId": "wellmix",
+      "categoryId": "protein-bar",
+      "packageSize": 45,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1556,
+        "energyKcal": 373,
+        "fat": 17,
+        "carbohydrates": 27,
+        "sugar": 2.3,
+        "protein": 33,
+        "salt": 0.59
+      },
+      "source": "Rossmann Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.rossmann.de/de/lebensmittel-wellmix-proteinriegel-dark-cookie-flavour/p/4068134024336",
+      "note": "Nährwerte pro 100 g von Rossmann (Anbieter der Eigenmarke WellMix).",
+      "verificationStatus": "manufacturer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "wellmix-proteinriegel-33-black-white-cookie-45",
+      "name": "Proteinriegel 33% Black & White Cookie",
+      "brandId": "wellmix",
+      "categoryId": "protein-bar",
+      "packageSize": 45,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1798,
+        "energyKcal": 431,
+        "fat": 23,
+        "carbohydrates": 31,
+        "sugar": 4.4,
+        "protein": 33,
+        "salt": 0.32
+      },
+      "source": "Rossmann Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.rossmann.de/de/lebensmittel-wellmix-proteinriegel-black-und-white-cookie-flavour/p/4068134043474",
+      "note": "Nährwerte pro 100 g von Rossmann (Anbieter der Eigenmarke WellMix). Kohlenhydrate enthalten 22 g mehrwertige Alkohole.",
+      "verificationStatus": "manufacturer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "wellmix-proteinriegel-33-peanut-caramel-45",
+      "name": "Proteinriegel 33% Peanut Caramel",
+      "brandId": "wellmix",
+      "categoryId": "protein-bar",
+      "packageSize": 45,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1681,
+        "energyKcal": 403,
+        "fat": 19,
+        "carbohydrates": 37,
+        "sugar": 4.4,
+        "protein": 33,
+        "salt": 0.56
+      },
+      "source": "Rossmann Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.rossmann.de/de/lebensmittel-wellmix-proteinriegel-peanut-caramel-flavour/p/4068134024367",
+      "note": "Nährwerte pro 100 g von Rossmann (Anbieter der Eigenmarke WellMix).",
+      "verificationStatus": "manufacturer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "wellmix-proteinriegel-33-double-chocolate-45",
+      "name": "Proteinriegel 33% Double Chocolate",
+      "brandId": "wellmix",
+      "categoryId": "protein-bar",
+      "packageSize": 45,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1590,
+        "energyKcal": 381,
+        "fat": 16,
+        "carbohydrates": 38,
+        "sugar": 3.3,
+        "protein": 33,
+        "salt": 0.72
+      },
+      "source": "Rossmann Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.rossmann.de/de/lebensmittel-wellmix-proteinriegel-double-chocolate-flavour/p/4068134024350",
+      "note": "Nährwerte pro 100 g von Rossmann (Anbieter der Eigenmarke WellMix).",
+      "verificationStatus": "manufacturer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "wellmix-proteinriegel-60-vanilla-50",
+      "name": "Proteinriegel 60% Vanilla",
+      "brandId": "wellmix",
+      "categoryId": "protein-bar",
+      "packageSize": 50,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1478,
+        "energyKcal": 352,
+        "fat": 6.6,
+        "carbohydrates": 20,
+        "sugar": 1.7,
+        "protein": 60,
+        "salt": 0.58
+      },
+      "source": "Rossmann Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.rossmann.de/de/lebensmittel-wellmix-riegel-60-protein-vanilla-flavour/p/4068134024442",
+      "note": "Nährwerte pro 100 g von Rossmann (Anbieter der Eigenmarke WellMix).",
+      "verificationStatus": "manufacturer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "koro-protein-bar-deluxe-erdnussbutter-55",
+      "name": "Protein Bar Deluxe Erdnussbutter",
+      "brandId": "koro",
+      "categoryId": "protein-bar",
+      "packageSize": 55,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1652,
+        "energyKcal": 397,
+        "fat": 20,
+        "carbohydrates": 37,
+        "sugar": 4.2,
+        "protein": 25,
+        "salt": 0.75
+      },
+      "source": "dm Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.dm.de/p/d/1679243/koro-proteinriegel-25-prozent-deluxe-mit-erdnussbutter",
+      "note": "Nährwerte pro 100 g von der dm-Produktseite übernommen.",
+      "verificationStatus": "retailer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "koro-protein-bar-deluxe-pistazienbutter-55",
+      "name": "Protein Bar Deluxe Pistazienbutter",
+      "brandId": "koro",
+      "categoryId": "protein-bar",
+      "packageSize": 55,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1670,
+        "energyKcal": 401,
+        "fat": 21,
+        "carbohydrates": 36,
+        "sugar": 4.4,
+        "protein": 25,
+        "salt": 0.83
+      },
+      "source": "dm Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.dm.de/p/d/1678377/koro-proteinriegel-25-prozent-deluxe-mit-pistazienbutter",
+      "note": "Nährwerte pro 100 g von der dm-Produktseite übernommen.",
+      "verificationStatus": "retailer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "koro-crispy-protein-bar-peanut-60",
+      "name": "Crispy Protein Bar Peanut",
+      "brandId": "koro",
+      "categoryId": "protein-bar",
+      "packageSize": 60,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1523,
+        "energyKcal": 366,
+        "fat": 17,
+        "carbohydrates": 28,
+        "sugar": 0.7,
+        "protein": 30,
+        "salt": 0.45
+      },
+      "source": "dm Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.dm.de/p/d/2971983/koro-proteinriegel-30-prozent-crispy-peanut",
+      "note": "Nährwerte pro 100 g von der dm-Produktseite übernommen.",
+      "verificationStatus": "retailer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "koro-crispy-protein-bar-dark-chocolate-60",
+      "name": "Crispy Protein Bar Dark Chocolate",
+      "brandId": "koro",
+      "categoryId": "protein-bar",
+      "packageSize": 60,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 1520,
+        "energyKcal": 365,
+        "fat": 16,
+        "carbohydrates": 32,
+        "sugar": 0.8,
+        "protein": 30,
+        "salt": 0.54
+      },
+      "source": "REWE Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.rewe.de/shop/p/koro-crispy-protein-bar-dark-chocolate-60g/9938083",
+      "note": "Nährwerte pro 100 g von der REWE-Produktseite übernommen.",
+      "verificationStatus": "retailer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "fage-total-0-2-fett-450",
+      "name": "Total 0,2 % Fett",
+      "brandId": "fage",
+      "categoryId": "protein-yogurt",
+      "packageSize": 450,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 234,
+        "energyKcal": 55,
+        "fat": 0.2,
+        "carbohydrates": 3,
+        "sugar": 3,
+        "protein": 10.3,
+        "salt": 0.1
+      },
+      "source": "REWE Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.rewe.de/shop/p/fage-total-joghurt-0-2-fett-450g/9477387",
+      "note": "Nährwerte pro 100 g von der REWE-Produktseite übernommen.",
+      "verificationStatus": "retailer_verified",
+      "lastCheckedAt": "2026-10-21"
+    },
+    {
+      "id": "greco-griechischer-joghurt-high-protein-450",
+      "name": "Griechischer Joghurt High Protein 0 % Fett",
+      "brandId": "greco",
+      "categoryId": "protein-yogurt",
+      "packageSize": 450,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 238,
+        "energyKcal": 56,
+        "fat": 0,
+        "carbohydrates": 4,
+        "sugar": 4,
+        "protein": 10,
+        "salt": 0.1
+      },
+      "source": "REWE Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.rewe.de/shop/p/greco-griechischer-joghurt-high-protein-0-fett-450g/8172833",
+      "note": "Nährwerte pro 100 g von der REWE-Produktseite übernommen.",
+      "verificationStatus": "retailer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "mevgal-high-protein-griechischer-joghurt-natur-180",
+      "name": "High Protein Griechischer Joghurt Natur",
+      "brandId": "mevgal",
+      "categoryId": "protein-yogurt",
+      "packageSize": 180,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 255,
+        "energyKcal": 60,
+        "fat": 0,
+        "carbohydrates": 4,
+        "sugar": 4,
+        "protein": 11,
+        "salt": 0.11
+      },
+      "source": "REWE Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.rewe.de/shop/p/mevgal-high-protein-griechischer-jogurt-nature-180g/9450024",
+      "note": "Nährwerte pro 100 g von der REWE-Produktseite übernommen.",
+      "verificationStatus": "retailer_verified",
+      "lastCheckedAt": "2026-12-22"
+    },
+    {
+      "id": "mevgal-high-protein-griechischer-joghurt-banane-erdnussbutter-170",
+      "name": "High Protein Griechischer Joghurt Banane-Erdnussbutter",
+      "brandId": "mevgal",
+      "categoryId": "protein-yogurt",
+      "packageSize": 170,
+      "unit": "g",
+      "nutritionPer100": {
+        "energyKj": 228,
+        "energyKcal": 54,
+        "fat": 0,
+        "carbohydrates": 4.5,
+        "sugar": 4,
+        "protein": 8.9,
+        "salt": 0.1
+      },
+      "source": "REWE Produktseite, Nährwerttabelle pro 100 g",
+      "sourceUrl": "https://www.rewe.de/shop/p/mevgal-high-protein-griechischer-joghurt-banane-erdnussbutter-170g/7352288",
+      "note": "Nährwerte pro 100 g von der REWE-Produktseite übernommen.",
+      "verificationStatus": "retailer_verified",
+      "lastCheckedAt": "2026-12-22"
     }
   ]
 }
