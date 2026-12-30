@@ -3,13 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articleBySlug, articles } from "@/lib/content/articles";
+import { articleBlocks } from "@/components/article-blocks";
 import ui from "@/components/ui/ui.module.css";
 import { brandById } from "@/lib/data/brands";
 import { products, proteinPer100, proteinPer100Kcal } from "@/lib/data/products";
 import { categoryRows } from "@/lib/home-data";
 import { isProductPage, productPageHref } from "@/lib/page-routing";
 import { heroAmount } from "@/lib/product-hero";
-import { pageMetadata } from "@/lib/seo";
+import { fitTitle, pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 
 type Props = {
@@ -18,6 +19,8 @@ type Props = {
 
 const numberFormat = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 const format = (value: number) => numberFormat.format(value);
+// No line break between a number and its unit.
+const keepUnits = (text: string) => text.replace(/(\d) (g|mg|kcal|ml|kg|%)(?![a-zäöü])/g, "$1\u00a0$2");
 
 const guideCategories: Record<string, { heading: string; lead: string; categoryIds: string[] }> = {
   "proteinriegel-vergleichen": {
@@ -52,6 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) return {};
   return pageMetadata({
     title: article.title,
+    absoluteTitle: fitTitle(article.title),
     description: article.description,
     path: `/de/wissen/${article.slug}`,
     type: "article",
@@ -65,6 +69,7 @@ export default async function ArticlePage({ params }: Props) {
   if (!article) notFound();
 
   const related = relatedLinks[article.slug] ?? [];
+  const Block = articleBlocks[article.slug];
   const guide = guideCategories[article.slug];
   const guideProducts = guide
     ? products
@@ -95,6 +100,7 @@ export default async function ArticlePage({ params }: Props) {
         inLanguage: "de",
         publisher: { "@type": "Organization", name: "Proteinhaltig.de", url: `${siteUrl}/de` },
         ...(article.image ? { image: `${siteUrl}${article.image.src}` } : {}),
+        ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
       },
     ],
   };
@@ -105,7 +111,7 @@ export default async function ArticlePage({ params }: Props) {
       <article className={ui.prose}>
         <p className={ui.metaLine}>{article.minutes} Minuten Lesezeit</p>
         <h1>{article.title}</h1>
-        <p className={ui.lead}>{article.description}</p>
+        <p className={ui.lead}>{keepUnits(article.answer ?? article.description)}</p>
         {article.image && (
           <Image
             src={article.image.src}
@@ -119,6 +125,29 @@ export default async function ArticlePage({ params }: Props) {
         )}
         {article.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </article>
+
+      {Block && <Block />}
+
+      {article.sections && (
+        <div className={ui.prose}>
+          {article.sections.map((section) => (
+            <section key={section.heading}>
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => <p key={paragraph}>{keepUnits(paragraph)}</p>)}
+            </section>
+          ))}
+          {article.sources && (
+            <section>
+              <h2>Quellen</h2>
+              <ul>
+                {article.sources.map((source) => (
+                  <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.label}</a></li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      )}
 
       {guide && guideProducts.length > 0 && (
         <section className={ui.section} aria-labelledby="beispiele">
@@ -205,8 +234,13 @@ export default async function ArticlePage({ params }: Props) {
 }
 
 const relatedLinks: Record<string, { href: string; label: string }[]> = {
+  "wie-viel-protein-hat-skyr": [{ href: "/de/wissen/skyr-oder-quark", label: "Skyr oder Quark" }, { href: "/de/kategorien/skyr-quark", label: "Alle Skyr- und Quark-Produkte" }],
+  "skyr-oder-quark": [{ href: "/de/wissen/wie-viel-protein-hat-skyr", label: "Wie viel Protein hat Skyr?" }, { href: "/de/wissen/joghurt-mit-viel-protein", label: "Joghurt mit viel Protein" }, { href: "/de/kategorien/skyr-quark", label: "Alle Skyr- und Quark-Produkte" }],
+  "joghurt-mit-viel-protein": [{ href: "/de/wissen/wie-viel-protein-hat-skyr", label: "Wie viel Protein hat Skyr?" }, { href: "/de/kategorien/protein-yogurt", label: "Alle Protein-Joghurts" }],
+  "protein-pudding-vergleich": [{ href: "/de/kategorien/protein-pudding", label: "Alle Protein-Puddings" }, { href: "/de/wissen/skyr-oder-quark", label: "Skyr oder Quark" }],
+  "esn-isoclear-naehrwerte": [{ href: "/de/wissen/proteinpulver-portionsgroesse", label: "Proteinpulver und Portionsgröße" }, { href: "/de/kategorien/protein-powder", label: "Proteinpulver im Vergleich" }],
   "proteinriegel-vergleichen": [{ href: "/de/kategorien/protein-bar", label: "Proteinriegel im Vergleich" }],
-  "protein-joghurt-skyr-quark": [{ href: "/de/kategorien/skyr-quark", label: "Skyr und Quark im Vergleich" }, { href: "/de/kategorien/protein-yogurt", label: "Protein-Joghurt" }],
+  "protein-joghurt-skyr-quark": [{ href: "/de/wissen/wie-viel-protein-hat-skyr", label: "Wie viel Protein hat Skyr?" }, { href: "/de/wissen/joghurt-mit-viel-protein", label: "Joghurt mit viel Protein" }, { href: "/de/wissen/skyr-oder-quark", label: "Skyr oder Quark" }, { href: "/de/kategorien/skyr-quark", label: "Skyr und Quark im Vergleich" }, { href: "/de/kategorien/protein-yogurt", label: "Protein-Joghurt" }],
   "proteinpulver-portionsgroesse": [{ href: "/de/kategorien/protein-powder", label: "Proteinpulver im Vergleich" }],
   "pflanzliches-protein-vergleichen": [{ href: "/de/kategorien/plant-protein", label: "Pflanzliches Protein im Vergleich" }],
   "protein-pro-100g-verstehen": [{ href: "/de/produkte", label: "Alle Produkte" }],

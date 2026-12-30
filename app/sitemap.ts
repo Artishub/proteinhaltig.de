@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...articles.map((article) => ({
       url: `${siteUrl}/de/wissen/${article.slug}`,
-      lastModified: stableLastModified,
+      lastModified: article.publishedAt ? new Date(article.publishedAt) : stableLastModified,
     })),
     ...brands.filter((brand) => isSearchIndexableBrand(brand.id)).map((brand) => ({ url: `${siteUrl}/de/marken/${brand.id}` })),
     ...categories.filter((category) => isSearchIndexableCategory(category.id)).map((category) => ({ url: `${siteUrl}/de/kategorien/${category.id}` })),
