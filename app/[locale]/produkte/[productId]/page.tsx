@@ -75,6 +75,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const brandName = brandById[product.brandId]?.name ?? "";
   const categoryName = categoryById[product.categoryId]?.name ?? "Produkt";
   const fullName = `${brandName} ${product.name}`.trim();
+  const [knowledgeHref, knowledgeTitle] = knowledgeArticle(product);
   const hero = heroAmount(product);
   const nutrition = product.nutritionPer100;
   const energyShare = proteinEnergyShare(product);
@@ -277,7 +278,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           <Link href={`/de/marken/${product.brandId}`}>Alle Produkte von {brandName}</Link>
           <Link href={`/de/kategorien/${product.categoryId}`}>{categoryName} vergleichen</Link>
           <Link href={`/de/produkte/vergleich?product=${product.id}`} rel="nofollow">Direkt vergleichen</Link>
-          <Link href={knowledgeLink(product)}>Wissen: {knowledgeTitle(product)}</Link>
+          <Link href={knowledgeHref}>Wissen: {knowledgeTitle}</Link>
         </nav>
       </div>
 
@@ -319,18 +320,17 @@ function similarProducts(product: Product, exclude: Set<string>) {
 
 const knowledge: Record<string, [string, string]> = {
   "protein-bar": ["/de/wissen/proteinriegel-vergleichen", "Proteinriegel vergleichen"],
-  "protein-yogurt": ["/de/wissen/protein-joghurt-skyr-quark", "Joghurt, Skyr und Quark"],
+  "protein-yogurt": ["/de/wissen/joghurt-mit-viel-protein", "Joghurt mit viel Protein"],
+  "protein-pudding": ["/de/wissen/protein-pudding-vergleich", "Protein-Pudding im Vergleich"],
   "skyr-quark": ["/de/wissen/protein-joghurt-skyr-quark", "Joghurt, Skyr und Quark"],
   "protein-powder": ["/de/wissen/proteinpulver-portionsgroesse", "Proteinpulver und Portionsgröße"],
   "plant-protein": ["/de/wissen/pflanzliches-protein-vergleichen", "Pflanzliches Protein"],
 };
 
-function knowledgeLink(product: Product) {
-  return knowledge[product.categoryId]?.[0] ?? "/de/wissen/protein-pro-100g-verstehen";
-}
-
-function knowledgeTitle(product: Product) {
-  return knowledge[product.categoryId]?.[1] ?? "Protein pro 100 g verstehen";
+function knowledgeArticle(product: Product): [string, string] {
+  if (/^isoclear/i.test(product.name)) return ["/de/wissen/esn-isoclear-naehrwerte", "ESN Isoclear nach Sorte"];
+  if (product.categoryId === "skyr-quark" && /skyr/i.test(product.name)) return ["/de/wissen/wie-viel-protein-hat-skyr", "Wie viel Protein hat Skyr?"];
+  return knowledge[product.categoryId] ?? ["/de/wissen/protein-pro-100g-verstehen", "Protein pro 100 g verstehen"];
 }
 
 function productPageJsonLd(product: Product, fullName: string, categoryName: string, description: string) {
