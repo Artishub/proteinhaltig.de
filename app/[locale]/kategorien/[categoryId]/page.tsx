@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,6 +8,7 @@ import { brandById } from "@/lib/data/brands";
 import { categories, categoryById } from "@/lib/data/categories";
 import { proteinPer100, proteinPer100Kcal } from "@/lib/data/products";
 import { productPageHref } from "@/lib/page-routing";
+import { articleBySlug } from "@/lib/content/articles";
 import { skyrStats } from "@/lib/content/skyr";
 import { brandRows, categoryProducts, groupStats, tableRow } from "@/lib/listing";
 import { fitTitle, pageMetadata } from "@/lib/seo";
@@ -25,6 +27,15 @@ const searchHeading: Record<string, string> = {
 };
 const strongerAlternative: Record<string, string> = {
   "protein-yogurt": "skyr-quark",
+};
+
+const categoryArticles: Record<string, string[]> = {
+  "skyr-quark": ["wie-viel-protein-hat-skyr", "skyr-oder-quark"],
+  "protein-yogurt": ["joghurt-mit-viel-protein"],
+  "protein-pudding": ["protein-pudding-vergleich"],
+  "protein-bar": ["proteinriegel-vergleichen"],
+  "protein-powder": ["esn-isoclear-naehrwerte", "proteinpulver-portionsgroesse"],
+  "plant-protein": ["pflanzliches-protein-vergleichen"],
 };
 
 function headingFor(categoryId: string, name: string) {
@@ -72,6 +83,7 @@ export default async function CategoryPage({ params }: PageProps) {
     const sugar = group.map((product) => product.nutritionPer100.sugar);
     return { unit, stats: groupStats(group)!, low: Math.min(...sugar), high: Math.max(...sugar) };
   });
+  const articles = (categoryArticles[category.id] ?? []).map((slug) => articleBySlug[slug]);
   const dates = items.map((item) => item.lastCheckedAt).sort();
   const date = (iso: string) => iso.split("-").reverse().join(".");
   const brandIds = Array.from(new Set(items.map((item) => item.brandId))).sort((a, b) => (brandById[a]?.name ?? "").localeCompare(brandById[b]?.name ?? "", "de"));
@@ -143,6 +155,13 @@ export default async function CategoryPage({ params }: PageProps) {
             </dl>
           </section>
         ))}
+        {articles.length > 0 && (
+          <p className="mt-6">
+            Mehr dazu: {articles.map((article, index) => (
+              <Fragment key={article.slug}>{index > 0 && " · "}<Link className="underline" href={`/de/wissen/${article.slug}`}>{article.title}</Link></Fragment>
+            ))}
+          </p>
+        )}
         <p className="mt-4 text-sm text-slate">Quellen geprüft zwischen {date(dates[0])} und {date(dates[dates.length - 1])}. Die einzelnen Quellen stehen auf den Produktseiten. <Link className="underline" href="/de/faq#methodik">So berechnen wir die Werte</Link></p>
       </header>
 

@@ -322,7 +322,7 @@ const knowledge: Record<string, [string, string]> = {
   "protein-bar": ["/de/wissen/proteinriegel-vergleichen", "Proteinriegel vergleichen"],
   "protein-yogurt": ["/de/wissen/joghurt-mit-viel-protein", "Joghurt mit viel Protein"],
   "protein-pudding": ["/de/wissen/protein-pudding-vergleich", "Protein-Pudding im Vergleich"],
-  "skyr-quark": ["/de/wissen/protein-joghurt-skyr-quark", "Joghurt, Skyr und Quark"],
+  "skyr-quark": ["/de/wissen/skyr-oder-quark", "Skyr oder Quark: Was hat mehr Protein?"],
   "protein-powder": ["/de/wissen/proteinpulver-portionsgroesse", "Proteinpulver und Portionsgröße"],
   "plant-protein": ["/de/wissen/pflanzliches-protein-vergleichen", "Pflanzliches Protein"],
 };

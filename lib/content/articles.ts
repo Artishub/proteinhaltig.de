@@ -311,5 +311,5 @@ export const articleBySlug = Object.fromEntries(articles.map((article) => [artic
 export const homepageArticleSlugs = [
   "protein-pro-100g-verstehen",
   "proteinriegel-vergleichen",
-  "protein-joghurt-skyr-quark",
+  "wie-viel-protein-hat-skyr",
 ];
